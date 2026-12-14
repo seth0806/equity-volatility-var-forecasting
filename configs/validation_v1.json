@@ -1,0 +1,22 @@
+{
+  "version": "validation_v1_pretest",
+  "source_sha256": "a686328db504368aefae97e4392a6107258e84523fabfb7daa98485c433c4806",
+  "training_target_dates": ["2010-01-04", "2018-12-31"],
+  "validation_target_dates": ["2019-01-02", "2021-12-31"],
+  "final_test_target_dates": ["2022-01-03", "2026-12-11"],
+  "return": "log(adjusted_close_t/adjusted_close_t_minus_1)",
+  "return_unit": "decimal",
+  "forecast_origin": "after session t close",
+  "target": "next_session_conditional_variance",
+  "proxy": "next_session_squared_log_return",
+  "variance_unit": "decimal_return_squared",
+  "historical_window": 20,
+  "ewma_lambda": 0.94,
+  "ewma_initial_window": 20,
+  "garch": {"p": 1, "q": 1, "mean": "Zero", "distribution": "normal", "fit_window": "expanding", "refit": "first_validation_target_session_of_each_month", "rescale_returns_by": 100},
+  "ml": {"model": "HistGradientBoostingRegressor", "features": ["return_lag_0", "return_lag_1", "return_lag_2", "abs_return_lag_0", "abs_return_lag_1", "abs_return_lag_2", "squared_return_lag_0", "squared_return_lag_1", "squared_return_lag_2", "mean_squared_return_5", "mean_squared_return_20", "mean_squared_return_60", "mean_abs_return_5", "mean_abs_return_20", "mean_abs_return_60"], "max_leaf_nodes_candidates": [15, 31], "max_iter": 150, "learning_rate": 0.05, "l2_regularization": 0.1, "min_samples_leaf": 20, "random_state": 42, "fit_window": "expanding", "refit": "first_validation_target_session_of_each_month", "target_scale": 10000},
+  "scoring": {"common_dates": true, "primary": "mean_qlike", "qlike": "log(max(h,1e-10))+y/max(h,1e-10)", "variance_floor": 1e-10, "secondary": ["mae", "rmse"], "selection": "lowest_validation_mean_qlike", "tie_absolute_qlike": 1e-6, "tie_priority": ["historical", "ewma", "garch", "ml_15", "ml_31"]},
+  "var": {"mean": 0, "distribution": "standard_normal", "confidence": [0.95, 0.99], "violation": "realized_return < sqrt(variance_forecast)*normal_ppf(1-confidence)", "kupiec": "two_sided_chi_square_1_asymptotic", "validation_diagnostic_only": true},
+  "failure_policy": "raise_and_abort_on_missing_or_nonfinite_forecast_or_fit_failure; no_date_dropping",
+  "test_guard": "validation command rejects any requested target after 2021-12-31"
+}

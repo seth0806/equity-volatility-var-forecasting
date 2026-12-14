@@ -1,0 +1,20 @@
+{
+  "command": "python scripts/run_final_test.py --execute-locked-final-test",
+  "exit_code": 0,
+  "local_timezone": "Asia/Shanghai",
+  "start_local": "2026-12-14 14:15:31",
+  "end_local": "2026-12-14 14:16:26",
+  "python_version": "3.14.7",
+  "source_data_sha256": "a686328db504368aefae97e4392a6107258e84523fabfb7daa98485c433c4806",
+  "validation_config_sha256": "0b2d3b711e2d237c48baeedd7c6f45dacd152fcbe361c48cb15ad0adf393f0cd",
+  "final_config_sha256": "83c6879820c2d92a658f2624747686043994439cf65aa231d2696bc1ba92c62d",
+  "model_code_sha256": "2165007b756a15b721554466798bb8073159b10ae1d73e32a4baca1ea31ea1c0",
+  "runner_code_sha256": "05656ca38dc25901cc92a068d5eb965189c6f88307210cf55c9798d23d1dac75",
+  "first_run_output_sha256": {
+    "final_test_predictions.csv": "3865f1706cec0b5d5ce86d0710828b76743107d00e65ff16662e97ec7a42a558",
+    "final_test_run.log": "f2391bcbc51e75189f940159590d38f1327a99e07170aca93ae402e8bf29b398",
+    "final_test_summary.json": "90864ca85ed4e2a4e19881f4b46547903d337e7f18a378725cd00d57f1b4a601"
+  },
+  "audit_file_sha256": "1507d5d6294044f99cc1fa17748fc5a30fde09d70e9f19ad7f60e8d6facf2dae",
+  "warning_capture_limitation": "GARCH fit uses show_warning=False; nonzero convergence flags raise and abort, but textual convergence warnings are not independently captured."
+}
