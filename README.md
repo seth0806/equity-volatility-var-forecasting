@@ -2,7 +2,7 @@
 
 A locked walk-forward comparison of historical variance, EWMA, GARCH(1,1), and histogram gradient boosting for next-session SPY conditional variance and one-day Gaussian VaR. This is an NUS Master of Financial Engineering application portfolio project.
 
-**Read the [seven-page English report](report/spy_volatility_var_locked_study.pdf) and [first-test audit](docs/final_test_audit.md).** Validation QLIKE selected GARCH before the final test. Its final-test mean QLIKE was lowest among the prespecified candidates, but absolute-error differences from simple baselines were small and the Gaussian 95%/99% VaR rules had excess breaches. The ML baseline occasionally returned extremely small variance estimates and incurred severe QLIKE losses. No general superiority or reliable risk-control claim follows.
+**Read the [eight-page English report](report/spy_volatility_var_locked_study.pdf) and [first-test audit](docs/final_test_audit.md).** Validation QLIKE selected GARCH before the final test. Its final-test mean QLIKE was lowest among the prespecified candidates, but absolute-error differences from simple baselines were small and the Gaussian 95%/99% VaR rules had excess breaches. The ML baseline occasionally returned extremely small variance estimates and incurred severe QLIKE losses. No general superiority or reliable risk-control claim follows.
 
 ## Timing and target
 
